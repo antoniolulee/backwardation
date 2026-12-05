@@ -6,6 +6,8 @@ import { measureCurve } from '../src/signals.js';
 const MONTH_CODES = 'FGHJKMNQUVXZ';
 const API = 'https://api.finzdata.com/v1/futures/';
 const DAY = 86_400_000;
+const transportCodes = new Set(['ETIMEDOUT', 'ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN',
+  'ENETUNREACH', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET']);
 
 function dateOnly(value) {
   const match = typeof value === 'string' && /^(\d{4}-\d{2}-\d{2})(?:$|[T ])/.exec(value);
@@ -141,7 +143,10 @@ export async function collect(catalog, get, previous, now = new Date()) {
       results.push({ ...market, ...data, previous: previousCurve, stale: (Date.parse(end) - Date.parse(data.session)) / DAY > 4 });
     } catch (error) {
       const missing = error instanceof MissingSessionError;
-      const message = error instanceof ApiError || missing ? error.message : 'No usable response from FinzData';
+      const code = error.cause?.code;
+      const transport = transportCodes.has(code) ? code : error.name === 'TimeoutError' ? 'timeout' : null;
+      const message = error instanceof ApiError || missing ? error.message : transport
+        ? `FinzData connection failed (${transport})` : 'No usable response from FinzData';
       errors.push({ root: market.root, message, kind: missing ? 'missing_session' : 'provider_error' });
       if ([401, 402, 403, 429].includes(error.status)) blocked = error;
       results.push({ ...(prior ?? buildCurve([])), ...market, stale: true, error: message });

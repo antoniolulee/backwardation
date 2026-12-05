@@ -56,6 +56,9 @@ async function main() {
   const encryptionKey = await importSnapshotKey(code);
   await stat(new URL('../dist/index.html', import.meta.url));
   const snapshot = await collect(markets, finzClient(key, fetch, { interval: 1_250 }), null);
+  const failures = new Map();
+  for (const { message } of snapshot.errors) failures.set(message, (failures.get(message) ?? 0) + 1);
+  for (const [message, count] of failures) console.error(`${count} markets: ${message}`);
   const selected = toPagesSnapshot(snapshot);
   const encrypted = await sealSnapshot(selected, encryptionKey);
   await mkdir(new URL('../dist/data/', import.meta.url), { recursive: true });

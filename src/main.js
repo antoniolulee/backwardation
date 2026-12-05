@@ -1,5 +1,6 @@
 import './style.css';
 import { markets } from './catalog.js';
+import { newYorkDate } from './market-session.js';
 import { compareSessions, measureCurve } from './signals.js';
 import { importSnapshotKey, openSnapshot } from './snapshot-crypto.js';
 
@@ -31,7 +32,8 @@ let loading = false;
 let snapshotKey;
 
 function isStale(market) {
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = pages ? newYorkDate(now) : now.toISOString().slice(0, 10);
   return market.stale || (!isDemo && market.session && Date.parse(today) - Date.parse(market.session) > 4 * 86_400_000);
 }
 

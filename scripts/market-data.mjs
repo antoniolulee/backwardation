@@ -118,9 +118,10 @@ export function finzClient(key, fetchJson = fetch, { interval = 0, wait = sleep 
   };
 }
 
-export async function collect(catalog, get, previous, now = new Date()) {
-  const end = now.toISOString().slice(0, 10);
-  const start = new Date(now.getTime() - 10 * DAY).toISOString().slice(0, 10);
+export async function collect(catalog, get, previous, now = new Date(), {
+  end = now.toISOString().slice(0, 10), requestEnd = end, includeContractMetadata = true,
+} = {}) {
+  const start = new Date(Date.parse(end) - 10 * DAY).toISOString().slice(0, 10);
   const priorByRoot = new Map(previous?.markets.map((market) => [market.root, market]));
   const results = [];
   const errors = [];
@@ -129,8 +130,8 @@ export async function collect(catalog, get, previous, now = new Date()) {
     const prior = priorByRoot.get(market.root);
     try {
       if (blocked) throw blocked;
-      const bars = await get('daily', { root: market.root, continuous: 'false', adjust: 'none', start, end });
-      const metadata = bars.length ? await get('contracts', { root: market.root }) : [];
+      const bars = await get('daily', { root: market.root, continuous: 'false', adjust: 'none', start, end: requestEnd });
+      const metadata = includeContractMetadata && bars.length ? await get('contracts', { root: market.root }) : [];
       const expiries = expiriesFrom(metadata);
       const data = buildCurve(bars, expiries, { start, end });
       if (!data.session) throw new MissingSessionError('No market session in the requested date range');

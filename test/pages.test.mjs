@@ -2,7 +2,8 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { randomBytes } from 'node:crypto';
 import { importSnapshotKey, openSnapshot, sealSnapshot } from '../src/snapshot-crypto.js';
-import { toPagesSnapshot } from '../scripts/prepare-pages.mjs';
+import { markets } from '../src/catalog.js';
+import { collectPagesSnapshot, toPagesSnapshot } from '../scripts/prepare-pages.mjs';
 
 const now = new Date('2026-12-05T14:17:00Z');
 const forbidden = 'private-test-marker';
@@ -33,6 +34,40 @@ test('Pages refuses stale, future, unsuccessful or incomplete-only snapshots', (
 test('Pages rejects a provider failure even after a recent market was fetched', () => {
   const failed = { errors: [{ root: 'GC', kind: 'provider_error', message: 'HTTP 429' }], markets: [quote] };
   assert.throws(() => toPagesSnapshot(failed, now), /requests failed/);
+});
+
+test('Pages fetches closes once per market and excludes the next Eastern trading date', async () => {
+  const calls = [];
+  const get = async (path, params) => {
+    calls.push({ path, ...params });
+    if (params.root !== 'CL') return [];
+    return [
+      { contract: 'CLF27', date: '2026-12-03', close: 79 },
+      { contract: 'CLG27', date: '2026-12-03', close: 78 },
+      { contract: 'CLF27', date: '2026-12-04', close: 82 },
+      { contract: 'CLG27', date: '2026-12-04', close: 80 },
+      { contract: 'CLF27', date: '2026-12-05', close: 9 },
+    ];
+  };
+  const scheduledAt = new Date('2026-12-05T00:17:00Z');
+  const result = await collectPagesSnapshot(get, scheduledAt);
+  assert.deepEqual(calls, markets.map(({ root }) => ({ path: 'daily', root,
+    continuous: 'false', adjust: 'none', start: '2026-11-24', end: '2026-12-05' })));
+  const wti = result.markets.find(({ root }) => root === 'CL');
+  assert.equal(result.checkedAt, scheduledAt.toISOString());
+  assert.equal(wti.session, '2026-12-04');
+  assert.equal(wti.signal, 'backwardation');
+  assert.equal(wti.previous.session, '2026-12-03');
+});
+
+test('Pages accepts a four-day-old session when UTC has already changed dates', async () => {
+  const scheduledAt = new Date('2026-12-05T00:17:00Z');
+  const snapshot = await collectPagesSnapshot(async (_, { root }) => root === 'CL' ? [
+    { contract: 'CLF27', date: '2026-11-30', close: 82 },
+    { contract: 'CLG27', date: '2026-11-30', close: 80 },
+  ] : [], scheduledAt);
+  const published = toPagesSnapshot(snapshot, scheduledAt);
+  assert.equal(published.markets.find(({ root }) => root === 'CL').stale, false);
 });
 
 test('Pages snapshot is encrypted, uses a new nonce and rejects a wrong key or tampering', async () => {

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { markets } from '../src/catalog.js';
+import { newYorkDate } from '../src/market-session.js';
 import { collect, finzClient } from './market-data.mjs';
 import { importSnapshotKey, sealSnapshot } from '../src/snapshot-crypto.js';
 
@@ -31,7 +32,7 @@ export function toPagesSnapshot(snapshot, now = new Date(), { cached = false } =
   if (!cached && snapshot.errors?.some(({ kind }) => kind !== 'missing_session')) {
     throw new Error('FinzData requests failed. Previous Pages deployment retained.');
   }
-  const freshness = now.toISOString().slice(0, 10);
+  const freshness = newYorkDate(now);
   const marketByRoot = new Map(markets.map((market) => [market.root, market]));
   const published = [];
   let usable = 0;
@@ -56,10 +57,18 @@ export function toPagesSnapshot(snapshot, now = new Date(), { cached = false } =
     priceType: 'close', cached, markets: published };
 }
 
+export function collectPagesSnapshot(get, now = new Date()) {
+  const end = newYorkDate(now);
+  // Include the target date even if the API treats its end date as exclusive.
+  const requestEnd = new Date(Date.parse(end) + DAY).toISOString().slice(0, 10);
+  // FinzData's contracts listing returns coverage dates, not contract expirations.
+  return collect(markets, get, null, now, { end, requestEnd, includeContractMetadata: false });
+}
+
 async function fetchSnapshot() {
   const key = process.env.FINZDATA_API_KEY?.trim();
   if (!key) throw new Error('The FINZDATA_API_KEY Actions secret is missing.');
-  const snapshot = await collect(markets, finzClient(key, fetch, { interval: 1_250 }), null);
+  const snapshot = await collectPagesSnapshot(finzClient(key, fetch, { interval: 1_250 }));
   const failures = new Map();
   for (const { message } of snapshot.errors) failures.set(message, (failures.get(message) ?? 0) + 1);
   for (const [message, count] of failures) console.error(`${count} markets: ${message}`);

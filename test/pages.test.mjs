@@ -47,3 +47,17 @@ test('Pages snapshot is encrypted, uses a new nonce and rejects a wrong key or t
   payload[payload.length - 1] ^= 1;
   await assert.rejects(openSnapshot(payload, key));
 });
+
+test('manual Pages recovery accepts saved real closes with the original timestamp and a stale label', () => {
+  const saved = { source: 'FinzData', priceType: 'close', checkedAt: '2026-11-28T15:00:00Z',
+    errors: [{ root: 'GC', kind: 'provider_error', message: 'HTTP 503' }],
+    markets: [{ ...quote, session: '2026-11-27', previous: null }] };
+  const result = toPagesSnapshot(saved, now, { cached: true });
+  assert.equal(result.cached, true);
+  assert.equal(result.checkedAt, saved.checkedAt);
+  assert.equal(result.markets[0].session, '2026-11-27');
+  assert.equal(result.markets[0].stale, true);
+  assert.throws(() => toPagesSnapshot({ ...saved, source: 'demo' }, now, { cached: true }), /FinzData closes/);
+  assert.throws(() => toPagesSnapshot({ ...saved, markets: [{ ...quote, session: '2026-12-07' }] },
+    now, { cached: true }), /No usable saved FinzData curves/);
+});

@@ -174,14 +174,16 @@ function render() {
   for (const name of ['backwardation', 'contango', 'flat']) {
     byId(name).textContent = snapshot.markets.filter((market) => market.signal === name && !isStale(market)).length;
   }
-  byId('source').textContent = isDemo ? 'Demo · simulated closes' : 'FinzData · daily closes';
+  byId('source').textContent = isDemo ? 'Demo · simulated closes' :
+    snapshot.cached ? 'FinzData · saved closes' : 'FinzData · daily closes';
   const latest = snapshot.markets.map(({ session }) => session).filter(Boolean).sort().at(-1);
   byId('latest-session').textContent = `Latest market session: ${formatDate(latest)}`;
   byId('updated').textContent = isDemo ? '' : `Last checked: ${timestamp.format(new Date(snapshot.checkedAt))}`;
   const stale = snapshot.markets.filter((market) => market.session && isStale(market)).length;
   const unavailable = snapshot.markets.filter((market) => !market.session).length;
   message(isDemo ? 'Simulated data for demonstration.' :
-    [stale ? `${stale} markets have stale data and are excluded from rankings and signal totals.` : '',
+    [snapshot.cached ? 'Showing the last saved market snapshot. Live updates are temporarily unavailable.' : '',
+      stale ? `${stale} markets have stale data and are excluded from rankings and signal totals.` : '',
       unavailable ? `${unavailable} markets have no session data.` : ''].filter(Boolean).join(' '));
   renderRows();
 }
@@ -233,10 +235,6 @@ async function refresh() {
     downloadFinished = true;
     const next = validate(pages ? await openSnapshot(payload, snapshotKey) : payload);
     if (pages) showLocked(false);
-    if (!isDemo && next.checkedAt === snapshot?.checkedAt) {
-      render();
-      return;
-    }
     snapshot = next;
     isDemo = false;
     render();

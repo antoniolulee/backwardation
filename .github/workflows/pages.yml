@@ -1,6 +1,12 @@
 name: Publish live market dashboard
 on:
   workflow_dispatch:
+    inputs:
+      source:
+        description: Market data source
+        type: choice
+        options: [live, cached]
+        default: live
   schedule:
     - cron: '17 14 * * 2-6'
 
@@ -29,10 +35,17 @@ jobs:
       - run: npm test
       - run: npm run build:pages
       - name: Fetch and encrypt the personal market snapshot
+        if: inputs.source != 'cached'
         env:
           FINZDATA_API_KEY: ${{ secrets.FINZDATA_API_KEY }}
           PAGES_DATA_KEY: ${{ secrets.PAGES_DATA_KEY }}
         run: node scripts/prepare-pages.mjs
+      - name: Encrypt the last saved market snapshot
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'cached'
+        env:
+          PAGES_DATA_KEY: ${{ secrets.PAGES_DATA_KEY }}
+          PAGES_CACHED_SNAPSHOT_GZIP: ${{ secrets.PAGES_CACHED_SNAPSHOT_GZIP }}
+        run: node scripts/prepare-pages.mjs --cached
       - name: Verify Pages data files
         run: test -f dist/data/latest.enc && test ! -e dist/data/latest.json && test ! -e dist/data/demo.json && test ! -e dist/data/history
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

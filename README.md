@@ -45,3 +45,5 @@ The site remains publicly reachable. It serves an encrypted market file and asks
 The Actions runner fetches real daily closes. It encrypts the projected market fields with AES-256-GCM and writes only the encrypted artifact. A provider failure or an entirely stale feed preserves the previous deployment. `npm run build:pages` compiles the encrypted-data client. `npm run build` and `npm run preview` still build and serve the local demo.
 
 The published JavaScript is accessible to visitors. Your API key, unlock code, local snapshot, private history and `.env` stay outside the deployed artifact. Before making a public commit, review both the files Git will include and the author name and email Git will publish.
+
+If FinzData is unavailable before the first deployment, a manual run can select `cached` to publish a previously saved FinzData snapshot. Configure the gzip-compressed, base64-encoded local snapshot as the temporary environment secret `PAGES_CACHED_SNAPSHOT_GZIP`. After publication, delete that temporary secret. The site preserves the original market dates and marks all saved quotes stale. Scheduled runs always query the live API.

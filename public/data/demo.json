@@ -1,0 +1,628 @@
+{
+  "version": 1,
+  "source": "demo",
+  "priceType": "close",
+  "checkedAt": "2026-11-27T20:00:00Z",
+  "markets": [
+    {
+      "root": "B",
+      "name": "Brent",
+      "exchange": "ICE Europe",
+      "sector": "Energy",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "BF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 80.27,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "BG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 79.74,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "BH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 79.5,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "BJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 79.18,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "BK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 78.9,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": 0.5300000000000011,
+      "signal": "backwardation",
+      "stale": false,
+      "spreadRatio": 0.006602715834060062,
+      "previous": {
+        "session": "2026-11-25",
+        "curve": [
+          {
+            "symbol": "BF27",
+            "month": "2027-01",
+            "expiry": null,
+            "close": 79.9,
+            "volume": 1900,
+            "openInterest": 4000,
+            "status": "final"
+          },
+          {
+            "symbol": "BG27",
+            "month": "2027-02",
+            "expiry": null,
+            "close": 79.74,
+            "volume": 2850,
+            "openInterest": 5000,
+            "status": "final"
+          },
+          {
+            "symbol": "BH27",
+            "month": "2027-03",
+            "expiry": null,
+            "close": 79.5,
+            "volume": 3800,
+            "openInterest": 6000,
+            "status": "final"
+          },
+          {
+            "symbol": "BJ27",
+            "month": "2027-04",
+            "expiry": null,
+            "close": 79.18,
+            "volume": 4750,
+            "openInterest": 7000,
+            "status": "final"
+          },
+          {
+            "symbol": "BK27",
+            "month": "2027-05",
+            "expiry": null,
+            "close": 78.9,
+            "volume": 5700,
+            "openInterest": 8000,
+            "status": "final"
+          }
+        ]
+      }
+    },
+    {
+      "root": "CL",
+      "name": "WTI Crude Oil",
+      "exchange": "NYMEX",
+      "sector": "Energy",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "CLF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 76.54,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "CLG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 75.21,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "CLH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 74.4,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "CLJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 73.96,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "CLK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 73.6,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": 1.3300000000000125,
+      "signal": "backwardation",
+      "stale": false,
+      "spreadRatio": 0.01737653514502237,
+      "previous": {
+        "session": "2026-11-25",
+        "curve": [
+          {
+            "symbol": "CLF27",
+            "month": "2027-01",
+            "expiry": null,
+            "close": 74,
+            "volume": 1900,
+            "openInterest": 4000,
+            "status": "final"
+          },
+          {
+            "symbol": "CLG27",
+            "month": "2027-02",
+            "expiry": null,
+            "close": 75.21,
+            "volume": 2850,
+            "openInterest": 5000,
+            "status": "final"
+          },
+          {
+            "symbol": "CLH27",
+            "month": "2027-03",
+            "expiry": null,
+            "close": 74.4,
+            "volume": 3800,
+            "openInterest": 6000,
+            "status": "final"
+          },
+          {
+            "symbol": "CLJ27",
+            "month": "2027-04",
+            "expiry": null,
+            "close": 73.96,
+            "volume": 4750,
+            "openInterest": 7000,
+            "status": "final"
+          },
+          {
+            "symbol": "CLK27",
+            "month": "2027-05",
+            "expiry": null,
+            "close": 73.6,
+            "volume": 5700,
+            "openInterest": 8000,
+            "status": "final"
+          }
+        ]
+      }
+    },
+    {
+      "root": "NG",
+      "name": "Henry Hub Natural Gas",
+      "exchange": "NYMEX",
+      "sector": "Energy",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "NGF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 3.052,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "NGG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 3.201,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "NGH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 3.174,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "NGJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 3.085,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "NGK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 3.36,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": -0.14900000000000002,
+      "signal": "contango",
+      "stale": false,
+      "spreadRatio": -0.04882044560943644,
+      "previous": {
+        "session": "2026-11-25",
+        "curve": [
+          {
+            "symbol": "NGF27",
+            "month": "2027-01",
+            "expiry": null,
+            "close": 3.5,
+            "volume": 1900,
+            "openInterest": 4000,
+            "status": "final"
+          },
+          {
+            "symbol": "NGG27",
+            "month": "2027-02",
+            "expiry": null,
+            "close": 3.201,
+            "volume": 2850,
+            "openInterest": 5000,
+            "status": "final"
+          },
+          {
+            "symbol": "NGH27",
+            "month": "2027-03",
+            "expiry": null,
+            "close": 3.174,
+            "volume": 3800,
+            "openInterest": 6000,
+            "status": "final"
+          },
+          {
+            "symbol": "NGJ27",
+            "month": "2027-04",
+            "expiry": null,
+            "close": 3.085,
+            "volume": 4750,
+            "openInterest": 7000,
+            "status": "final"
+          },
+          {
+            "symbol": "NGK27",
+            "month": "2027-05",
+            "expiry": null,
+            "close": 3.36,
+            "volume": 5700,
+            "openInterest": 8000,
+            "status": "final"
+          }
+        ]
+      }
+    },
+    {
+      "root": "GC",
+      "name": "Gold",
+      "exchange": "COMEX",
+      "sector": "Metals",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "GCF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 2398,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "GCG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 2413,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "GCH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 2428,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "GCJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 2452,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "GCK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 2476,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": -15,
+      "signal": "contango",
+      "stale": false,
+      "spreadRatio": -0.006255212677231026,
+      "previous": null
+    },
+    {
+      "root": "HG",
+      "name": "Copper",
+      "exchange": "COMEX",
+      "sector": "Metals",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "HGF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 4.23,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "HGG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 4.23,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "HGH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 4.26,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "HGJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 4.29,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "HGK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 4.33,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": 0,
+      "signal": "flat",
+      "stale": false,
+      "spreadRatio": 0,
+      "previous": null
+    },
+    {
+      "root": "KC",
+      "name": "Arabica Coffee",
+      "exchange": "ICE US",
+      "sector": "Agriculture",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "KCF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 279.2,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "KCG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 275.9,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "KCH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 269.1,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "KCJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 268.6,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "KCK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 259,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": 3.3000000000000114,
+      "signal": "backwardation",
+      "stale": false,
+      "spreadRatio": 0.01181948424068772,
+      "previous": null
+    },
+    {
+      "root": "ZC",
+      "name": "Corn",
+      "exchange": "CBOT",
+      "sector": "Agriculture",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "ZCF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": 421.25,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZCG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 430,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZCH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 437.25,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZCJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 445,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZCK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 452,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": -8.75,
+      "signal": "contango",
+      "stale": false,
+      "spreadRatio": -0.020771513353115726,
+      "previous": null
+    },
+    {
+      "root": "ZS",
+      "name": "Soybeans",
+      "exchange": "CBOT",
+      "sector": "Agriculture",
+      "session": "2026-11-27",
+      "curve": [
+        {
+          "symbol": "ZSF27",
+          "month": "2027-01",
+          "expiry": null,
+          "close": null,
+          "volume": 1900,
+          "openInterest": 4000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZSG27",
+          "month": "2027-02",
+          "expiry": null,
+          "close": 1081,
+          "volume": 2850,
+          "openInterest": 5000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZSH27",
+          "month": "2027-03",
+          "expiry": null,
+          "close": 1096,
+          "volume": 3800,
+          "openInterest": 6000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZSJ27",
+          "month": "2027-04",
+          "expiry": null,
+          "close": 1104,
+          "volume": 4750,
+          "openInterest": 7000,
+          "status": "final"
+        },
+        {
+          "symbol": "ZSK27",
+          "month": "2027-05",
+          "expiry": null,
+          "close": 1112,
+          "volume": 5700,
+          "openInterest": 8000,
+          "status": "final"
+        }
+      ],
+      "spread": null,
+      "signal": "insufficient",
+      "stale": false,
+      "spreadRatio": null,
+      "previous": null
+    }
+  ],
+  "errors": []
+}

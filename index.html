@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Daily backwardation and contango monitor for commodity futures." />
+    <title>Backwardation · Futures Monitor</title>
+  </head>
+  <body>
+    <header class="border-b border-slate-800">
+      <div class="page flex flex-wrap items-center justify-between gap-3 py-5">
+        <p class="flex items-center gap-3 font-semibold"><span class="brand-mark" aria-hidden="true">∿</span> Futures Monitor</p>
+        <p id="source" class="text-sm text-slate-400">Loading data…</p>
+      </div>
+    </header>
+    <main class="page py-9 sm:py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">Commodity Futures</h1>
+        <div class="font-mono text-sm text-slate-400"><p id="latest-session"></p><p id="updated"></p></div>
+      </div>
+      <p id="notice" role="status" class="my-5 rounded-lg border border-sky-800/50 bg-sky-950/25 px-4 py-3 text-sm text-sky-200" hidden></p>
+      <form id="unlock-form" method="post" class="mt-7 max-w-xl rounded-xl border border-slate-800 bg-slate-900 p-5" hidden>
+        <label for="unlock-code">Market data unlock code
+          <input id="unlock-code" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false" class="rounded-md border border-slate-700 bg-slate-950 px-3 py-2" />
+        </label>
+        <button class="mt-3 rounded-md bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950" type="submit">Unlock dashboard</button>
+      </form>
+      <button id="lock-dashboard" class="mt-4 rounded-md border border-slate-700 px-3 py-2 text-sm" type="button" hidden>Lock dashboard</button>
+      <dl id="totals" class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="stat"><dt>Markets</dt><dd id="total">—</dd></div>
+        <div class="stat"><dt>Backwardation</dt><dd id="backwardation" class="text-emerald-300">—</dd></div>
+        <div class="stat"><dt>Contango</dt><dd id="contango" class="text-amber-300">—</dd></div>
+        <div class="stat"><dt>Flat</dt><dd id="flat">—</dd></div>
+      </dl>
+      <section id="markets-panel" class="mt-7 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/55" aria-labelledby="signals-heading">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 p-4 sm:p-5">
+          <div>
+            <h2 id="signals-heading" class="text-lg font-semibold">Market Curves</h2>
+            <p class="mt-1 text-sm text-slate-400">Front-month close minus the next listed close. Flat within ±0.25% when both prices are positive.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <label for="view">View
+              <select id="view"><option value="">All markets</option><option value="new">Newly backwardated</option><option value="strongest">Strongest backwardation</option></select>
+            </label>
+            <label for="sector">Sector
+              <select id="sector"><option value="">All</option><option>Energy</option><option>Metals</option><option>Agriculture</option></select>
+            </label>
+            <label for="signal">Signal
+              <select id="signal"><option value="">All</option><option value="backwardation">Backwardation</option><option value="contango">Contango</option><option value="flat">Flat</option><option value="insufficient">Insufficient data</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="overflow-x-auto" tabindex="0" aria-label="Commodity futures table">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-800/40 text-slate-300"><tr>
+              <th scope="col">Market</th><th scope="col">Sector</th><th scope="col">Session</th><th scope="col">Contracts</th><th scope="col" class="text-right">Spread</th><th scope="col" class="text-right">M1–M2 %</th><th scope="col">Signal</th><th scope="col">Change</th>
+            </tr></thead>
+            <tbody id="rows"><tr><td colspan="8">Loading data…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

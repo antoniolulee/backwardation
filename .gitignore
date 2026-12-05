@@ -1,0 +1,22 @@
+# Machine-local tooling and project notes
+/.rsc/
+/.worktrees/
+/.codex/
+/.agents/
+/.aws/
+/01-TOOLS/
+/02-DOCS/
+
+# App runtime
+.DS_Store
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+/data/

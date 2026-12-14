@@ -32,6 +32,10 @@
         <div class="stat"><dt>Contango</dt><dd id="contango" class="text-amber-300">—</dd></div>
         <div class="stat"><dt>Flat</dt><dd id="flat">—</dd></div>
       </dl>
+      <section id="options-preview" hidden class="mt-5 rounded-xl border border-slate-800 bg-slate-900/55 p-4 sm:p-5" aria-labelledby="options-heading">
+        <h2 id="options-heading" class="font-semibold">Opciones al cierre</h2>
+        <button id="open-options-sample" type="button" class="mt-2 rounded-md border border-slate-700 px-3 py-2 text-sm text-emerald-300 hover:bg-slate-800">SPY · SPDR S&amp;P 500 ETF</button>
+      </section>
       <section id="markets-panel" class="mt-7 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/55" aria-labelledby="signals-heading">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 p-4 sm:p-5">
           <div>
@@ -59,6 +63,29 @@
           </table>
         </div>
       </section>
+      <dialog id="options-dialog" class="options-dialog" aria-labelledby="options-title">
+        <header class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 p-4 sm:p-6">
+          <div>
+            <h2 id="options-title" class="text-xl font-semibold"></h2>
+            <p id="options-session" class="mt-1 text-sm text-slate-400" role="status"></p>
+            <p id="options-valuation" hidden class="mt-1 text-xs text-slate-300"></p>
+          </div>
+          <form method="dialog"><button class="rounded-md border border-slate-700 px-3 py-2 text-sm hover:bg-slate-800">Volver al dashboard</button></form>
+        </header>
+        <div id="options-navigation" hidden class="border-b border-slate-800 px-4 py-3 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <label for="options-expiry" class="max-w-xs">Ir a un vencimiento
+              <select id="options-expiry"></select>
+            </label>
+            <p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+              <span><strong>ITM</strong> Dentro del dinero</span>
+              <span><strong>OTM</strong> Fuera del dinero</span>
+              <span><strong>ATM</strong> En el dinero</span>
+            </p>
+          </div>
+        </div>
+        <div id="options-expirations" class="options-expirations" role="region" aria-label="Vencimientos de opciones" tabindex="0" hidden></div>
+      </dialog>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

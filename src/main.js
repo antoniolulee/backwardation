@@ -3,6 +3,7 @@ import { markets } from './catalog.js';
 import { newYorkDate } from './market-session.js';
 import { compareSessions, measureCurve } from './signals.js';
 import { importSnapshotKey, openSnapshot } from './snapshot-crypto.js';
+import { openOptions } from './options.js';
 
 const labels = {
   backwardation: 'Backwardation', contango: 'Contango', flat: 'Flat', insufficient: 'Insufficient data',
@@ -19,6 +20,7 @@ const sector = byId('sector');
 const signal = byId('signal');
 const view = byId('view');
 const pages = import.meta.env.MODE === 'pages';
+const optionsPreview = import.meta.env.DEV && !pages;
 const unlock = byId('unlock-form');
 const unlockCode = byId('unlock-code');
 const lock = byId('lock-dashboard');
@@ -111,6 +113,12 @@ function detailsFor(market) {
   }
   if (list.childElementCount) cell.append(list);
   else cell.append(element('p', 'No contract closes to display.', 'text-slate-400'));
+  if (optionsPreview) {
+    const options = element('button', 'Ver opciones', 'mt-4 rounded-md border border-slate-700 px-3 py-2 text-sm text-emerald-300 hover:bg-slate-800');
+    options.type = 'button';
+    options.addEventListener('click', () => openOptions(`${market.name} (${market.root})`));
+    cell.append(options);
+  }
   row.append(cell);
   return row;
 }
@@ -261,6 +269,10 @@ async function refresh() {
 }
 
 sector.addEventListener('change', renderRows);
+if (optionsPreview) {
+  byId('options-preview').hidden = false;
+  byId('open-options-sample').addEventListener('click', () => openOptions('SPY · SPDR S&P 500 ETF', true));
+}
 signal.addEventListener('change', renderRows);
 view.addEventListener('change', () => {
   if (view.value) signal.value = '';

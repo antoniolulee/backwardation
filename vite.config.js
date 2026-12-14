@@ -5,8 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 
 const DEMO_ROUTE = '/data/demo.json';
 const SNAPSHOT_ROUTE = '/data/latest.json';
+const OPTIONS_ROUTE = '/data/options-sample.json';
 const demoFile = new URL('./public/data/demo.json', import.meta.url);
 const snapshotFile = new URL('./data/latest.json', import.meta.url);
+const optionsFile = new URL('./data/options-sample.json', import.meta.url);
 const loopbackAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 
 function isLocalRequest(request) {
@@ -23,8 +25,9 @@ function marketDataFiles(includeDemo) {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const route = request.url?.split('?', 1)[0];
-        if (route !== DEMO_ROUTE && route !== SNAPSHOT_ROUTE) return next();
-        const privateData = route === SNAPSHOT_ROUTE;
+        if (route !== DEMO_ROUTE && route !== SNAPSHOT_ROUTE && route !== OPTIONS_ROUTE) return next();
+        if (route === OPTIONS_ROUTE && !includeDemo) return next();
+        const privateData = route !== DEMO_ROUTE;
         if (privateData && !isLocalRequest(request)) {
           response.statusCode = 403;
           response.end();
@@ -36,7 +39,7 @@ function marketDataFiles(includeDemo) {
           response.end();
           return;
         }
-        const file = privateData ? snapshotFile : demoFile;
+        const file = route === OPTIONS_ROUTE ? optionsFile : privateData ? snapshotFile : demoFile;
         try {
           await stat(file);
         } catch (error) {
